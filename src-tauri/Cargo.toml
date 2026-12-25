@@ -1,0 +1,28 @@
+[package]
+name = "darmady-ide"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "darmady_ide_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", default-features = false }
+
+[dependencies]
+tauri = { version = "2", default-features = false, features = ["common-controls-v6", "wry"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+darmady-core = { path = "../core" }
+ureq = { version = "2", features = ["json", "native-tls"], default-features = false }
+
+# Seenteng mungkin: LTO penuh, 1 codegen unit, strip simbol, panic abort.
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+debug = false
+incremental = false
